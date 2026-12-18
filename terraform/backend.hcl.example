@@ -1,0 +1,6 @@
+# Copy thanh backend.hcl (bi .gitignore) cho chay local; bucket tao bang scripts/bootstrap-backend.sh
+bucket       = "nt548-lab02-tfstate-<ACCOUNT_ID>"
+key          = "lab02/terraform.tfstate"
+region       = "us-east-1"
+use_lockfile = true
+encrypt      = true

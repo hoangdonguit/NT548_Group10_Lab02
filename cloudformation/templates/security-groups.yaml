@@ -1,0 +1,91 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: NT548 Lab02 - Module Security Groups (Public EC2 SG, Private EC2 SG)
+
+Parameters:
+  Name:
+    Type: String
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  AllowedSshCidr:
+    Type: String
+    Description: IP cua ban dang x.x.x.x/32 (khong dung 0.0.0.0/0)
+    AllowedPattern: '^(?!0\.0\.0\.0/0$)(\d{1,3}\.){3}\d{1,3}/\d{1,2}$'
+    ConstraintDescription: Phai la CIDR hop le va khong duoc la 0.0.0.0/0
+
+  AllowedSshCidr2:
+    Type: String
+    Default: ''
+    Description: IP/CIDR thu 2 (tuy chon, de trong neu khong dung) - ISP doi IP lien tuc
+    AllowedPattern: '^$|^(?!0\.0\.0\.0/0$)(\d{1,3}\.){3}\d{1,3}/\d{1,2}$'
+
+  AllowedSshCidr3:
+    Type: String
+    Default: ''
+    Description: IP/CIDR thu 3 (tuy chon)
+    AllowedPattern: '^$|^(?!0\.0\.0\.0/0$)(\d{1,3}\.){3}\d{1,3}/\d{1,2}$'
+
+Conditions:
+  HasSecondCidr: !Not [!Equals [!Ref AllowedSshCidr2, '']]
+  HasThirdCidr: !Not [!Equals [!Ref AllowedSshCidr3, '']]
+
+Resources:
+  PublicEc2Sg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: !Sub '${Name}-public-ec2-sg'
+      GroupDescription: Public EC2 - SSH tu IP cu the
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: !Ref AllowedSshCidr
+          Description: SSH tu IP cua nguoi dung
+        - !If
+          - HasSecondCidr
+          - IpProtocol: tcp
+            FromPort: 22
+            ToPort: 22
+            CidrIp: !Ref AllowedSshCidr2
+            Description: SSH tu IP/CIDR thu 2
+          - !Ref AWS::NoValue
+        - !If
+          - HasThirdCidr
+          - IpProtocol: tcp
+            FromPort: 22
+            ToPort: 22
+            CidrIp: !Ref AllowedSshCidr3
+            Description: SSH tu IP/CIDR thu 3
+          - !Ref AWS::NoValue
+      Tags:
+        - { Key: Name, Value: !Sub '${Name}-public-ec2-sg' }
+        - { Key: Project, Value: NT548-Lab02 }
+        - { Key: Tool, Value: CloudFormation }
+
+  PrivateEc2Sg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: !Sub '${Name}-private-ec2-sg'
+      GroupDescription: Private EC2 - chi nhan tu Public EC2
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          SourceSecurityGroupId: !Ref PublicEc2Sg
+          Description: SSH tu Public EC2
+        - IpProtocol: icmp
+          FromPort: -1
+          ToPort: -1
+          SourceSecurityGroupId: !Ref PublicEc2Sg
+          Description: ICMP (ping) tu Public EC2
+      Tags:
+        - { Key: Name, Value: !Sub '${Name}-private-ec2-sg' }
+        - { Key: Project, Value: NT548-Lab02 }
+        - { Key: Tool, Value: CloudFormation }
+
+Outputs:
+  PublicSgId:
+    Value: !Ref PublicEc2Sg
+  PrivateSgId:
+    Value: !Ref PrivateEc2Sg

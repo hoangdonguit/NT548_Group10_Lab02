@@ -1,0 +1,23 @@
+version: 0.2
+# CodeBuild: cfn-lint + Taskcat + package CloudFormation (nested stacks)
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - pip install --quiet "setuptools<81" cfn-lint taskcat
+      - cfn-lint --version && taskcat --version
+  pre_build:
+    commands:
+      - echo "=== cfn-lint ==="
+      - cfn-lint -i W3002 -- cloudformation/main.yaml cloudformation/templates/*.yaml cloudformation/pipeline/pipeline.yaml
+  build:
+    commands:
+      - echo "=== Taskcat (tao stack test that, kiem tra, roi xoa) ==="
+      - taskcat test run --minimal-output
+      - echo "=== Package nested templates ==="
+      - aws cloudformation package --template-file cloudformation/main.yaml --s3-bucket "$ARTIFACT_BUCKET" --s3-prefix packaged --output-template-file packaged.yaml --region "$AWS_REGION_NAME"
+artifacts:
+  files:
+    - packaged.yaml
+  name: BuildOutput

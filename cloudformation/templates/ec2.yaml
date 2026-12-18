@@ -1,0 +1,79 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: NT548 Lab02 - Module EC2 (Public instance + Private instance)
+
+Parameters:
+  Name:
+    Type: String
+  InstanceType:
+    Type: String
+    Default: t3.micro
+  KeyName:
+    Type: String
+    Default: vockey
+  LatestAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+  PublicSubnetId:
+    Type: AWS::EC2::Subnet::Id
+  PrivateSubnetId:
+    Type: AWS::EC2::Subnet::Id
+  PublicSgId:
+    Type: AWS::EC2::SecurityGroup::Id
+  PrivateSgId:
+    Type: AWS::EC2::SecurityGroup::Id
+
+Resources:
+  LaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        MetadataOptions:
+          HttpTokens: required # IMDSv2
+
+  PublicInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LatestAmiId
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      LaunchTemplate:
+        LaunchTemplateId: !Ref LaunchTemplate
+        Version: !GetAtt LaunchTemplate.LatestVersionNumber
+      NetworkInterfaces:
+        - DeviceIndex: '0'
+          SubnetId: !Ref PublicSubnetId
+          AssociatePublicIpAddress: true
+          GroupSet: [!Ref PublicSgId]
+      Tags:
+        - { Key: Name, Value: !Sub '${Name}-public-ec2' }
+        - { Key: Project, Value: NT548-Lab02 }
+        - { Key: Tool, Value: CloudFormation }
+
+  PrivateInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LatestAmiId
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      LaunchTemplate:
+        LaunchTemplateId: !Ref LaunchTemplate
+        Version: !GetAtt LaunchTemplate.LatestVersionNumber
+      NetworkInterfaces:
+        - DeviceIndex: '0'
+          SubnetId: !Ref PrivateSubnetId
+          AssociatePublicIpAddress: false
+          GroupSet: [!Ref PrivateSgId]
+      Tags:
+        - { Key: Name, Value: !Sub '${Name}-private-ec2' }
+        - { Key: Project, Value: NT548-Lab02 }
+        - { Key: Tool, Value: CloudFormation }
+
+Outputs:
+  PublicInstanceId:
+    Value: !Ref PublicInstance
+  PublicInstanceIp:
+    Value: !GetAtt PublicInstance.PublicIp
+  PrivateInstanceId:
+    Value: !Ref PrivateInstance
+  PrivateInstanceIp:
+    Value: !GetAtt PrivateInstance.PrivateIp

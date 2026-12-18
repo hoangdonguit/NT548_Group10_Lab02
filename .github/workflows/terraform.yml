@@ -1,0 +1,106 @@
+name: Terraform CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths: ["terraform/**", ".github/workflows/terraform.yml"]
+  pull_request:
+    paths: ["terraform/**"]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Hanh dong Terraform"
+        type: choice
+        options: [plan, apply, destroy]
+        default: plan
+
+permissions:
+  contents: read
+
+env:
+  TF_VERSION: "1.10.5"
+  TF_IN_AUTOMATION: "true"
+  AWS_DEFAULT_REGION: us-east-1
+  # Danh sach CIDR duoc SSH (GitHub Variable ALLOWED_SSH_CIDRS, dang JSON). Runner khong SSH, chi de tao SG.
+  TF_VAR_allowed_ssh_cidrs: ${{ vars.ALLOWED_SSH_CIDRS || '["203.0.113.10/32"]' }}
+
+jobs:
+  checkov:
+    name: Checkov (security / compliance)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chay Checkov tren ma Terraform
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: terraform
+          framework: terraform
+          var_file: terraform/ci/checkov-vars.tfvars.json
+          output_format: cli,sarif
+          output_file_path: console,checkov.sarif
+          quiet: true
+      - name: Luu bao cao Checkov
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkov-report
+          path: checkov.sarif
+          if-no-files-found: ignore
+
+  terraform:
+    name: Terraform fmt / validate / plan / apply
+    runs-on: ubuntu-latest
+    needs: checkov
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: terraform fmt
+        run: terraform fmt -check -recursive
+        working-directory: terraform
+
+      - name: terraform validate (khong can backend)
+        working-directory: terraform
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+
+      - name: Cau hinh AWS credentials (Learner Lab, co session token)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+
+      - name: terraform init (S3 backend)
+        working-directory: terraform
+        run: |
+          terraform init -reconfigure -input=false \
+            -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}" \
+            -backend-config="key=lab02/terraform.tfstate" \
+            -backend-config="region=us-east-1" \
+            -backend-config="use_lockfile=true"
+
+      - name: terraform plan
+        if: github.event.inputs.action != 'destroy'
+        working-directory: terraform
+        run: terraform plan -input=false -out=tfplan
+
+      - name: terraform apply
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'apply'
+        working-directory: terraform
+        run: terraform apply -input=false -auto-approve tfplan
+
+      - name: terraform destroy
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'destroy'
+        working-directory: terraform
+        run: terraform destroy -input=false -auto-approve
+
+      - name: Hien thi outputs
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'apply'
+        working-directory: terraform
+        run: terraform output

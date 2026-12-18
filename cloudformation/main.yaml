@@ -1,0 +1,105 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: NT548 Lab02 - Root stack (nested stacks - moi module 1 template)
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: cfn-nt548
+  VpcCidr:
+    Type: String
+    Default: 10.0.0.0/16
+  PublicSubnetCidr:
+    Type: String
+    Default: 10.0.1.0/24
+  PrivateSubnetCidr:
+    Type: String
+    Default: 10.0.2.0/24
+  AvailabilityZone:
+    Type: AWS::EC2::AvailabilityZone::Name
+    Default: us-east-1a
+  AllowedSshCidr:
+    Type: String
+    Description: IP cua ban dang x.x.x.x/32
+  AllowedSshCidr2:
+    Type: String
+    Default: ''
+    Description: IP/CIDR thu 2 (tuy chon)
+  AllowedSshCidr3:
+    Type: String
+    Default: ''
+    Description: IP/CIDR thu 3 (tuy chon)
+  InstanceType:
+    Type: String
+    Default: t3.micro
+  KeyName:
+    Type: String
+    Default: vockey
+
+Resources:
+  VpcStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: templates/vpc.yaml
+      Parameters:
+        Name: !Ref ProjectName
+        VpcCidr: !Ref VpcCidr
+        PublicSubnetCidr: !Ref PublicSubnetCidr
+        PrivateSubnetCidr: !Ref PrivateSubnetCidr
+        AvailabilityZone: !Ref AvailabilityZone
+
+  NatStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: templates/nat-gateway.yaml
+      Parameters:
+        Name: !Ref ProjectName
+        PublicSubnetId: !GetAtt VpcStack.Outputs.PublicSubnetId
+
+  RouteTablesStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: templates/route-tables.yaml
+      Parameters:
+        Name: !Ref ProjectName
+        VpcId: !GetAtt VpcStack.Outputs.VpcId
+        InternetGatewayId: !GetAtt VpcStack.Outputs.InternetGatewayId
+        NatGatewayId: !GetAtt NatStack.Outputs.NatGatewayId
+        PublicSubnetId: !GetAtt VpcStack.Outputs.PublicSubnetId
+        PrivateSubnetId: !GetAtt VpcStack.Outputs.PrivateSubnetId
+
+  SecurityGroupsStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: templates/security-groups.yaml
+      Parameters:
+        Name: !Ref ProjectName
+        VpcId: !GetAtt VpcStack.Outputs.VpcId
+        AllowedSshCidr: !Ref AllowedSshCidr
+        AllowedSshCidr2: !Ref AllowedSshCidr2
+        AllowedSshCidr3: !Ref AllowedSshCidr3
+
+  Ec2Stack:
+    Type: AWS::CloudFormation::Stack
+    DependsOn: RouteTablesStack # private instance can NAT + route san sang
+    Properties:
+      TemplateURL: templates/ec2.yaml
+      Parameters:
+        Name: !Ref ProjectName
+        InstanceType: !Ref InstanceType
+        KeyName: !Ref KeyName
+        PublicSubnetId: !GetAtt VpcStack.Outputs.PublicSubnetId
+        PrivateSubnetId: !GetAtt VpcStack.Outputs.PrivateSubnetId
+        PublicSgId: !GetAtt SecurityGroupsStack.Outputs.PublicSgId
+        PrivateSgId: !GetAtt SecurityGroupsStack.Outputs.PrivateSgId
+
+Outputs:
+  VpcId:
+    Value: !GetAtt VpcStack.Outputs.VpcId
+  PublicInstanceIp:
+    Value: !GetAtt Ec2Stack.Outputs.PublicInstanceIp
+  PrivateInstanceIp:
+    Value: !GetAtt Ec2Stack.Outputs.PrivateInstanceIp
+  NatGatewayId:
+    Value: !GetAtt NatStack.Outputs.NatGatewayId
+  SshToPublic:
+    Value: !Sub 'ssh -A -i ~/.ssh/labsuser.pem ec2-user@${Ec2Stack.Outputs.PublicInstanceIp}'

@@ -1,0 +1,27 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!terraform.tfvars.example
+# Secrets / keys
+*.pem
+*.ppk
+.aws/
+credentials
+.env
+# File tam cua Claude va cong cu sinh bao cao
+CLAUDE_README.md
+report-tools/
+# CloudFormation packaged
+cloudformation/packaged.yaml
+jenkins/infra/cicd.zip
+jenkins/infra/.terraform/
+terraform/backend.hcl
+.venv/
+__pycache__/
+.pytest_cache/
+taskcat_outputs/
+.taskcat/
+.~lock.*

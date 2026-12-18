@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+coverage.xml
+test_app.py
+requirements-dev.txt
+.coverage

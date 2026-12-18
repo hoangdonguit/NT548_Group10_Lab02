@@ -1,0 +1,97 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: NT548 Lab02 - Module VPC (VPC, Public/Private Subnet, Internet Gateway, Default Security Group)
+
+Parameters:
+  Name:
+    Type: String
+  VpcCidr:
+    Type: String
+  PublicSubnetCidr:
+    Type: String
+  PrivateSubnetCidr:
+    Type: String
+  AvailabilityZone:
+    Type: String
+
+Resources:
+  VPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Ref VpcCidr
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - { Key: Name, Value: !Sub '${Name}-vpc' }
+        - { Key: Project, Value: NT548-Lab02 }
+        - { Key: Tool, Value: CloudFormation }
+
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: !Ref PublicSubnetCidr
+      AvailabilityZone: !Ref AvailabilityZone
+      MapPublicIpOnLaunch: true
+      Tags:
+        - { Key: Name, Value: !Sub '${Name}-public-subnet' }
+        - { Key: Project, Value: NT548-Lab02 }
+        - { Key: Tool, Value: CloudFormation }
+
+  PrivateSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: !Ref PrivateSubnetCidr
+      AvailabilityZone: !Ref AvailabilityZone
+      MapPublicIpOnLaunch: false
+      Tags:
+        - { Key: Name, Value: !Sub '${Name}-private-subnet' }
+        - { Key: Project, Value: NT548-Lab02 }
+        - { Key: Tool, Value: CloudFormation }
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - { Key: Name, Value: !Sub '${Name}-igw' }
+        - { Key: Project, Value: NT548-Lab02 }
+        - { Key: Tool, Value: CloudFormation }
+
+  AttachIgw:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref VPC
+      InternetGatewayId: !Ref InternetGateway
+
+  # CloudFormation không sửa được rule của Default SG có sẵn trong VPC (AWS tạo tự động),
+  # nên tạo thêm 1 SG mặc định cho VPC: chỉ cho traffic nội bộ trong chính SG này.
+  DefaultSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: !Sub '${Name}-default-sg'
+      GroupDescription: Default Security Group cho VPC - chi cho traffic noi bo
+      VpcId: !Ref VPC
+      Tags:
+        - { Key: Name, Value: !Sub '${Name}-default-sg' }
+        - { Key: Project, Value: NT548-Lab02 }
+        - { Key: Tool, Value: CloudFormation }
+
+  DefaultSgSelfIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref DefaultSecurityGroup
+      IpProtocol: '-1'
+      SourceSecurityGroupId: !Ref DefaultSecurityGroup
+      Description: Chi cho phep traffic tu chinh Default SG
+
+Outputs:
+  VpcId:
+    Value: !Ref VPC
+  PublicSubnetId:
+    Value: !Ref PublicSubnet
+  PrivateSubnetId:
+    Value: !Ref PrivateSubnet
+  InternetGatewayId:
+    Value: !Ref InternetGateway
+  DefaultSecurityGroupId:
+    Value: !Ref DefaultSecurityGroup

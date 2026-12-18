@@ -1,0 +1,49 @@
+# Tat ca dung network host de Jenkins, SonarQube, registry va k3s goi nhau qua localhost.
+services:
+  registry:
+    image: registry:2
+    network_mode: host
+    restart: unless-stopped
+    volumes: [registry-data:/var/lib/registry]
+  sonar-db:
+    image: postgres:16-alpine
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sonar
+      POSTGRES_PASSWORD: sonar
+      POSTGRES_DB: sonar
+    command: ["postgres", "-c", "listen_addresses=127.0.0.1"]
+    volumes: [sonar-db:/var/lib/postgresql/data]
+  sonarqube:
+    image: sonarqube:10-community
+    network_mode: host
+    restart: unless-stopped
+    depends_on: [sonar-db]
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://127.0.0.1:5432/sonar
+      SONAR_JDBC_USERNAME: sonar
+      SONAR_JDBC_PASSWORD: sonar
+      SONAR_WEB_JAVAOPTS: "-Xmx512m"
+      SONAR_CE_JAVAOPTS: "-Xmx512m"
+      SONAR_SEARCH_JAVAOPTS: "-Xmx512m"
+    volumes: [sonar-data:/opt/sonarqube/data, sonar-ext:/opt/sonarqube/extensions]
+  jenkins:
+    build: .
+    network_mode: host
+    restart: unless-stopped
+    user: root
+    env_file: [.env]
+    environment:
+      KUBECONFIG: /kube/config
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - ./casc:/var/jenkins_home/casc:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /opt/cicd/kubeconfig:/kube/config:ro
+volumes:
+  registry-data:
+  sonar-db:
+  sonar-data:
+  sonar-ext:
+  jenkins-home:

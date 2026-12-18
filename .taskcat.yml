@@ -1,0 +1,14 @@
+project:
+  name: nt548-lab02
+  regions:
+    - us-east-1
+  template: cloudformation/main.yaml
+  parameters:
+    AllowedSshCidr: 203.0.113.10/32
+    KeyName: vockey
+    AvailabilityZone: us-east-1a
+    ProjectName: taskcat-nt548
+tests:
+  default:
+    parameters:
+      InstanceType: t3.micro

@@ -1,0 +1,138 @@
+pipeline {
+  agent any
+  options { timestamps(); disableConcurrentBuilds(); timeout(time: 40, unit: 'MINUTES') }
+  environment {
+    REGISTRY   = 'localhost:5000'
+    IMAGE_TAG  = "${env.BUILD_NUMBER}"
+    SERVICES   = 'product-service order-service frontend'
+    NAMESPACE  = 'nt548'
+  }
+  stages {
+    stage('Checkout') {
+      steps { checkout scm; sh 'git log -1 --oneline' }
+    }
+
+    stage('Unit test') {
+      steps {
+        sh '''
+          set -e
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install -q flask requests pytest pytest-cov
+          for s in $SERVICES; do
+            echo "=== test $s ==="
+            cp app/sonar-project.properties app/$s/sonar-project.properties
+            (cd app/$s && pytest -q --cov=app --cov-report=xml:coverage.xml --junitxml=junit.xml)
+          done
+        '''
+      }
+      post { always { junit 'app/*/junit.xml' } }
+    }
+
+    stage('SonarQube analysis') {
+      steps {
+        withSonarQubeEnv('sonarqube') {
+          sh '''
+            set -e
+            for s in $SERVICES; do
+              echo "=== sonar $s ==="
+              (cd app/$s && sonar-scanner -Dsonar.projectKey=nt548-$s -Dsonar.projectName=nt548-$s)
+            done
+          '''
+        }
+      }
+    }
+
+    stage('Quality Gate') {
+      steps {
+        // doc ceTaskUrl cua tung lan quet, cho Sonar xu ly xong roi kiem tra Quality Gate
+        withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+          sh '''
+            for s in $SERVICES; do
+              url=$(grep ceTaskUrl app/$s/.scannerwork/report-task.txt | cut -d= -f2-)
+              for i in $(seq 1 30); do
+                st=$(curl -s -u "$SONAR_TOKEN:" "$url" | jq -r .task.status)
+                [ "$st" = "SUCCESS" ] && break
+                sleep 5
+              done
+              aid=$(curl -s -u "$SONAR_TOKEN:" "$url" | jq -r .task.analysisId)
+              gate=$(curl -s -u "$SONAR_TOKEN:" "http://localhost:9000/api/qualitygates/project_status?analysisId=$aid" | jq -r .projectStatus.status)
+              echo "Quality Gate $s: $gate"
+              [ "$gate" = "OK" ] || { echo "Quality Gate FAILED cho $s"; exit 1; }
+            done
+          '''
+        }
+      }
+    }
+
+    stage('Docker build') {
+      steps {
+        sh '''
+          for s in $SERVICES; do
+            docker build -t $REGISTRY/nt548/$s:$IMAGE_TAG -t $REGISTRY/nt548/$s:latest app/$s
+          done
+        '''
+      }
+    }
+
+    stage('Trivy scan') {
+      steps {
+        sh '''
+          mkdir -p trivy-reports
+          for s in $SERVICES; do
+            # Bao cao day du (khong fail), sau do fail neu co loi CRITICAL da co ban va
+            trivy image --quiet --ignore-unfixed --severity HIGH,CRITICAL --format table \
+              --output trivy-reports/$s.txt $REGISTRY/nt548/$s:$IMAGE_TAG
+            trivy image --quiet --ignore-unfixed --severity CRITICAL --exit-code 1 \
+              $REGISTRY/nt548/$s:$IMAGE_TAG
+          done
+        '''
+      }
+      post { always { archiveArtifacts artifacts: 'trivy-reports/*.txt', allowEmptyArchive: true } }
+    }
+
+    stage('Push image') {
+      steps {
+        sh '''
+          for s in $SERVICES; do
+            docker push $REGISTRY/nt548/$s:$IMAGE_TAG
+            docker push $REGISTRY/nt548/$s:latest
+          done
+        '''
+      }
+    }
+
+    stage('Deploy to Kubernetes') {
+      steps {
+        sh '''
+          set -e
+          kubectl apply -f k8s/namespace.yaml
+          for f in product-service order-service frontend; do
+            envsubst '${IMAGE_TAG}' < k8s/$f.yaml | kubectl apply -f -
+          done
+          for s in $SERVICES; do
+            kubectl -n $NAMESPACE rollout status deployment/$s --timeout=180s
+          done
+          kubectl -n $NAMESPACE get pods,svc -o wide
+        '''
+      }
+    }
+
+    stage('Smoke test') {
+      steps {
+        sh '''
+          set -e
+          sleep 5
+          curl -sf http://localhost:30080/health
+          curl -sf http://localhost:30080/api/products | jq .
+          curl -sf -X POST -H 'Content-Type: application/json' \
+            -d '{"product_id":1,"quantity":2}' http://localhost:30080/api/orders | jq .
+        '''
+      }
+    }
+  }
+  post {
+    success { echo "Deploy thanh cong, build #${env.BUILD_NUMBER}" }
+    failure { echo 'Pipeline that bai - xem log o stage bi do' }
+  }
+}

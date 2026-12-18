@@ -1,0 +1,117 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: NT548 Lab02 - CodeCommit + CodeBuild (cfn-lint, Taskcat) + CodePipeline cho ha tang CloudFormation
+
+Parameters:
+  RepoName:
+    Type: String
+    Default: nt548-lab02
+  BranchName:
+    Type: String
+    Default: main
+  TargetStackName:
+    Type: String
+    Default: nt548-cfn-pipeline
+    Description: Ten stack ha tang duoc pipeline deploy
+  AllowedSshCidr:
+    Type: String
+    Description: CIDR duoc SSH vao Public EC2 (x.x.x.x/32)
+  AllowedSshCidr2:
+    Type: String
+    Default: ''
+  LabRoleName:
+    Type: String
+    Default: LabRole
+    Description: Learner Lab khong cho tao IAM role moi, dung LabRole co san
+
+Resources:
+  CodeRepo:
+    Type: AWS::CodeCommit::Repository
+    Properties:
+      RepositoryName: !Ref RepoName
+      RepositoryDescription: NT548 Lab02 - ma nguon CloudFormation
+
+  ArtifactBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Delete
+    Properties:
+      BucketName: !Sub 'nt548-lab02-pipeline-${AWS::AccountId}-${AWS::Region}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+  BuildProject:
+    Type: AWS::CodeBuild::Project
+    Properties:
+      Name: nt548-lab02-cfn-build
+      Description: cfn-lint + Taskcat + package CloudFormation
+      ServiceRole: !Sub 'arn:aws:iam::${AWS::AccountId}:role/${LabRoleName}'
+      TimeoutInMinutes: 45
+      Artifacts:
+        Type: CODEPIPELINE
+      Source:
+        Type: CODEPIPELINE
+        BuildSpec: buildspec.yml
+      Environment:
+        Type: LINUX_CONTAINER
+        ComputeType: BUILD_GENERAL1_SMALL
+        Image: aws/codebuild/standard:7.0
+        EnvironmentVariables:
+          - Name: ARTIFACT_BUCKET
+            Value: !Ref ArtifactBucket
+          - Name: AWS_REGION_NAME
+            Value: !Ref AWS::Region
+
+  Pipeline:
+    Type: AWS::CodePipeline::Pipeline
+    Properties:
+      Name: nt548-lab02-cfn-pipeline
+      RoleArn: !Sub 'arn:aws:iam::${AWS::AccountId}:role/${LabRoleName}'
+      ArtifactStore:
+        Type: S3
+        Location: !Ref ArtifactBucket
+      Stages:
+        - Name: Source
+          Actions:
+            - Name: CodeCommitSource
+              ActionTypeId: { Category: Source, Owner: AWS, Provider: CodeCommit, Version: '1' }
+              Configuration:
+                RepositoryName: !GetAtt CodeRepo.Name
+                BranchName: !Ref BranchName
+                PollForSourceChanges: 'true'
+              OutputArtifacts: [{ Name: SourceOutput }]
+        - Name: Build
+          Actions:
+            - Name: Lint-Taskcat-Package
+              ActionTypeId: { Category: Build, Owner: AWS, Provider: CodeBuild, Version: '1' }
+              Configuration:
+                ProjectName: !Ref BuildProject
+              InputArtifacts: [{ Name: SourceOutput }]
+              OutputArtifacts: [{ Name: BuildOutput }]
+        - Name: Deploy
+          Actions:
+            - Name: DeployInfra
+              ActionTypeId: { Category: Deploy, Owner: AWS, Provider: CloudFormation, Version: '1' }
+              Configuration:
+                ActionMode: CREATE_UPDATE
+                StackName: !Ref TargetStackName
+                TemplatePath: BuildOutput::packaged.yaml
+                Capabilities: CAPABILITY_IAM,CAPABILITY_AUTO_EXPAND
+                RoleArn: !Sub 'arn:aws:iam::${AWS::AccountId}:role/${LabRoleName}'
+                ParameterOverrides: !Sub '{"AllowedSshCidr":"${AllowedSshCidr}","AllowedSshCidr2":"${AllowedSshCidr2}","ProjectName":"cfn-pl-nt548"}'
+              InputArtifacts: [{ Name: BuildOutput }]
+
+Outputs:
+  CloneUrlHttp:
+    Value: !GetAtt CodeRepo.CloneUrlHttp
+  CloneUrlGrc:
+    Value: !Sub 'codecommit::${AWS::Region}://${RepoName}'
+  PipelineName:
+    Value: !Ref Pipeline
+  ArtifactBucketName:
+    Value: !Ref ArtifactBucket

@@ -1,0 +1,2 @@
+# Chay local: copy thanh terraform.tfvars (bi .gitignore). Tren GitHub Actions dung Variable ALLOWED_SSH_CIDRS.
+allowed_ssh_cidrs = ["1.2.3.4/32"] # IP cong khai cua ban: curl -4 ifconfig.me

@@ -1,0 +1,1 @@
+allowed_cidrs = ["1.2.3.4/32"] # IP cong khai cua ban

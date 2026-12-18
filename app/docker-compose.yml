@@ -1,0 +1,15 @@
+services:
+  product-service:
+    build: ./product-service
+  order-service:
+    build: ./order-service
+    environment:
+      PRODUCT_SERVICE_URL: http://product-service:5001
+    depends_on: [product-service]
+  frontend:
+    build: ./frontend
+    environment:
+      PRODUCT_SERVICE_URL: http://product-service:5001
+      ORDER_SERVICE_URL: http://order-service:5002
+    ports: ["8080:5000"]
+    depends_on: [product-service, order-service]
