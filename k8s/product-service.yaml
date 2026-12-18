@@ -21,13 +21,17 @@ spec:
             httpGet: { path: /health, port: 5001 }
             initialDelaySeconds: 5
             periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 6
           livenessProbe:
             httpGet: { path: /health, port: 5001 }
             initialDelaySeconds: 10
             periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
           resources:
             requests: { cpu: 50m, memory: 64Mi }
-            limits: { cpu: 250m, memory: 192Mi }
+            limits: { cpu: 500m, memory: 256Mi }
           securityContext:
             allowPrivilegeEscalation: false
 ---

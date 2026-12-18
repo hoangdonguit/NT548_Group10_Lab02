@@ -8,4 +8,4 @@ RUN useradd -r -u 10001 appuser
 USER 10001
 EXPOSE 5000
 HEALTHCHECK CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:5000/health')" || exit 1
-CMD ["gunicorn", "-b", "0.0.0.0:5000", "app:app"]
+CMD ["gunicorn", "-w", "2", "--threads", "4", "--timeout", "30", "-b", "0.0.0.0:5000", "app:app"]
