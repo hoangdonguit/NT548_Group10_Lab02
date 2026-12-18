@@ -2,12 +2,13 @@ project:
   name: nt548-lab02
   regions:
     - us-east-1
-  template: cloudformation/main.yaml
+  template: cloudformation/main-pipeline.yaml
   parameters:
     AllowedSshCidr: 203.0.113.10/32
     KeyName: vockey
     AvailabilityZone: us-east-1a
     ProjectName: taskcat-nt548
+    TemplateBucket: nt548-cfn-templates-826996660802-us-east-1
 tests:
   default:
     parameters:

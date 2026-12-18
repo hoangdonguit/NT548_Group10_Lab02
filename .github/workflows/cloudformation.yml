@@ -1,0 +1,43 @@
+name: CloudFormation lint and Taskcat
+# Phuong an du phong: Learner Lab chan AWS CodeBuild nen cfn-lint va Taskcat chay o day (cung noi dung voi buildspec.yml)
+on:
+  push:
+    paths: ["cloudformation/**", ".taskcat.yml", ".github/workflows/cloudformation.yml"]
+  pull_request:
+    paths: ["cloudformation/**"]
+  workflow_dispatch:
+    inputs:
+      run_taskcat:
+        description: "Chay Taskcat (tao stack that tren AWS, ton NAT)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  cfn-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install cfn-lint
+      - run: cfn-lint -i W3002 -- cloudformation/main.yaml cloudformation/templates/*.yaml cloudformation/pipeline/pipeline.yaml
+
+  taskcat:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_taskcat
+    needs: cfn-lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install "setuptools<81" taskcat
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+      - run: taskcat test run --minimal-output

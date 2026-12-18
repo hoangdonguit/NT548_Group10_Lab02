@@ -13,9 +13,9 @@ Môi trường: AWS Academy Learner Lab, region `us-east-1`, không tạo đư�
 terraform/                        Phần 1: VPC, Route Tables, NAT Gateway, Security Groups, EC2 (modules)
   ci/checkov-vars.tfvars.json     biến giả cho Checkov
 cloudformation/                   Phần 2: cùng hạ tầng bằng CloudFormation (nested stacks)
-  pipeline/pipeline.yaml          CodeCommit + CodeBuild + CodePipeline
+  pipeline/pipeline.yaml          CodeCommit + CodePipeline
   pipeline/deploy-pipeline.sh     tạo pipeline và push mã lên CodeCommit
-buildspec.yml                     CodeBuild: cfn-lint + Taskcat + package
+buildspec.yml                     (CodeBuild bị Learner Lab chặn, giữ để tham khảo)
 .taskcat.yml                      cấu hình Taskcat
 app/                              Phần 3: 3 microservices Flask (frontend, product-service, order-service)
 k8s/                              manifest Kubernetes (namespace nt548)
@@ -82,14 +82,19 @@ Kết quả mong đợi: `Failed checks: 0`. Một số check được bỏ qua 
 
 hoặc xem trong AWS Console (VPC, Subnets, Route tables, NAT gateways, Security groups, EC2). SSH: `ssh-add ~/.ssh/labsuser.pem; ssh -A ec2-user@<public-ip>`, rồi `ssh ec2-user@<private-ip>`.
 
-## 4. Phần 2 - CloudFormation + CodeBuild (cfn-lint, Taskcat) + CodePipeline
+## 4. Phần 2 - CloudFormation + cfn-lint + Taskcat + CodePipeline
+
+> **Lưu ý về CodeBuild:** Learner Lab chặn `codebuild:CreateProject` bằng explicit deny (policy `Pvoclabs2` với người dùng `voclabs`, policy `VocLabPolicy2` với `LabRole`), nên không thể tạo CodeBuild project (đã thử qua CLI và CloudFormation với `LabRole`). `buildspec.yml` vẫn được giữ trong repo (nội dung cfn-lint + Taskcat + package) để dùng được ở tài khoản AWS thường. Trong Learner Lab, cfn-lint và Taskcat chạy ngoài pipeline (máy cá nhân hoặc GitHub Actions `cloudformation.yml`), còn CodePipeline thực hiện Source (CodeCommit), Plan (change set), Approval, Deploy.
 
 ### 4.1 Kiểm tra cục bộ
 
 ```bash
-cfn-lint -i W3002 -- cloudformation/main.yaml cloudformation/templates/*.yaml cloudformation/pipeline/pipeline.yaml
-taskcat lint
+cfn-lint -i W3002 -- cloudformation/main.yaml cloudformation/templates/*.yaml cloudformation/main-pipeline.yaml cloudformation/pipeline/pipeline.yaml && echo "cfn-lint OK"
+# Taskcat: nested template đọc từ S3, nên upload trước
+aws s3 sync cloudformation/templates s3://nt548-cfn-templates-<account>-us-east-1/templates
+taskcat test run      # tạo stack thử (có NAT), kiểm tra CREATE_COMPLETE, rồi tự xóa
 ```
+Log chạy thực tế: `docs/evidence/taskcat-run.log`.
 
 ### 4.2 Triển khai trực tiếp (không qua pipeline)
 
@@ -102,18 +107,18 @@ taskcat lint
 ### 4.3 Triển khai pipeline
 
 ```bash
-./cloudformation/pipeline/deploy-pipeline.sh <IP/32>
+./cloudformation/pipeline/deploy-pipeline.sh <IP/32> [IP2/32]
 ```
 
-Script tạo stack `nt548-lab02-pipeline` (CodeCommit repo `nt548-lab02`, CodeBuild `nt548-lab02-cfn-build`, CodePipeline `nt548-lab02-cfn-pipeline`) rồi push mã lên CodeCommit. Pipeline gồm 3 stage:
+Script tạo stack `nt548-lab02-pipeline` (CodeCommit repo `nt548-lab02`, CodePipeline `nt548-lab02-cfn-pipeline`, S3 bucket artifact), upload nested template lên S3 rồi push mã lên CodeCommit. Pipeline gồm:
 
 1. Source: CodeCommit (nhánh `main`).
-2. Build: CodeBuild chạy `buildspec.yml` - `cfn-lint`, `taskcat test run` (tạo stack thử rồi xóa), `aws cloudformation package`.
-3. Deploy: CloudFormation tạo/cập nhật stack `nt548-cfn-pipeline` (tiền tố tài nguyên `cfn-pl-nt548`).
+2. Plan: CloudFormation `CHANGE_SET_REPLACE` (template `cloudformation/main-pipeline.yaml`), sau đó Manual approval.
+3. Deploy: CloudFormation `CHANGE_SET_EXECUTE`, tạo/cập nhật stack `nt548-cfn-pipeline` (tiền tố `cfn-pl-nt548`).
 
-Kiểm tra: Console > CodePipeline > `nt548-lab02-cfn-pipeline` (3 stage xanh), CodeBuild > Build history (log cfn-lint, Taskcat), CloudFormation > stack `nt548-cfn-pipeline`; hoặc `./tests/test_infra.sh cfn-pl-nt548 <IP/32>`. Mỗi commit mới lên CodeCommit tự chạy lại pipeline.
+Kiểm tra: Console > CodePipeline > `nt548-lab02-cfn-pipeline` (bấm Approve ở stage Plan), CloudFormation > stack `nt548-cfn-pipeline`, `./tests/test_infra.sh cfn-pl-nt548 <IP/32>`. Mỗi commit mới lên CodeCommit tự chạy lại pipeline.
 
-Dọn dẹp: xóa stack `nt548-cfn-pipeline`, rồi stack `nt548-lab02-pipeline` (bucket artifact cần được làm rỗng trước).
+Dọn dẹp: `./cloudformation/pipeline/destroy-pipeline.sh`.
 
 ## 5. Phần 3 - Jenkins + Docker + Kubernetes + SonarQube + Trivy
 

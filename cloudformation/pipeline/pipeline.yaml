@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: NT548 Lab02 - CodeCommit + CodeBuild (cfn-lint, Taskcat) + CodePipeline cho ha tang CloudFormation
+Description: NT548 Lab02 - CodeCommit + CodePipeline (Source, ChangeSet, Approval, Execute) cho ha tang CloudFormation. CodeBuild bi Learner Lab chan nen cfn-lint/Taskcat chay ngoai pipeline.
 
 Parameters:
   RepoName:
@@ -45,28 +45,6 @@ Resources:
           - ServerSideEncryptionByDefault:
               SSEAlgorithm: AES256
 
-  BuildProject:
-    Type: AWS::CodeBuild::Project
-    Properties:
-      Name: nt548-lab02-cfn-build
-      Description: cfn-lint + Taskcat + package CloudFormation
-      ServiceRole: !Sub 'arn:aws:iam::${AWS::AccountId}:role/${LabRoleName}'
-      TimeoutInMinutes: 45
-      Artifacts:
-        Type: CODEPIPELINE
-      Source:
-        Type: CODEPIPELINE
-        BuildSpec: buildspec.yml
-      Environment:
-        Type: LINUX_CONTAINER
-        ComputeType: BUILD_GENERAL1_SMALL
-        Image: aws/codebuild/standard:7.0
-        EnvironmentVariables:
-          - Name: ARTIFACT_BUCKET
-            Value: !Ref ArtifactBucket
-          - Name: AWS_REGION_NAME
-            Value: !Ref AWS::Region
-
   Pipeline:
     Type: AWS::CodePipeline::Pipeline
     Properties:
@@ -85,26 +63,34 @@ Resources:
                 BranchName: !Ref BranchName
                 PollForSourceChanges: 'true'
               OutputArtifacts: [{ Name: SourceOutput }]
-        - Name: Build
+        - Name: Plan
           Actions:
-            - Name: Lint-Taskcat-Package
-              ActionTypeId: { Category: Build, Owner: AWS, Provider: CodeBuild, Version: '1' }
-              Configuration:
-                ProjectName: !Ref BuildProject
-              InputArtifacts: [{ Name: SourceOutput }]
-              OutputArtifacts: [{ Name: BuildOutput }]
-        - Name: Deploy
-          Actions:
-            - Name: DeployInfra
+            - Name: CreateChangeSet
               ActionTypeId: { Category: Deploy, Owner: AWS, Provider: CloudFormation, Version: '1' }
               Configuration:
-                ActionMode: CREATE_UPDATE
+                ActionMode: CHANGE_SET_REPLACE
+                ChangeSetName: nt548-changeset
                 StackName: !Ref TargetStackName
-                TemplatePath: BuildOutput::packaged.yaml
+                TemplatePath: SourceOutput::cloudformation/main-pipeline.yaml
                 Capabilities: CAPABILITY_IAM,CAPABILITY_AUTO_EXPAND
                 RoleArn: !Sub 'arn:aws:iam::${AWS::AccountId}:role/${LabRoleName}'
-                ParameterOverrides: !Sub '{"AllowedSshCidr":"${AllowedSshCidr}","AllowedSshCidr2":"${AllowedSshCidr2}","ProjectName":"cfn-pl-nt548"}'
-              InputArtifacts: [{ Name: BuildOutput }]
+                ParameterOverrides: !Sub '{"AllowedSshCidr":"${AllowedSshCidr}","AllowedSshCidr2":"${AllowedSshCidr2}","ProjectName":"cfn-pl-nt548","TemplateBucket":"${ArtifactBucket}"}'
+              InputArtifacts: [{ Name: SourceOutput }]
+              RunOrder: 1
+            - Name: ManualApproval
+              ActionTypeId: { Category: Approval, Owner: AWS, Provider: Manual, Version: '1' }
+              Configuration:
+                CustomData: Kiem tra change set roi bam Approve de deploy
+              RunOrder: 2
+        - Name: Deploy
+          Actions:
+            - Name: ExecuteChangeSet
+              ActionTypeId: { Category: Deploy, Owner: AWS, Provider: CloudFormation, Version: '1' }
+              Configuration:
+                ActionMode: CHANGE_SET_EXECUTE
+                ChangeSetName: nt548-changeset
+                StackName: !Ref TargetStackName
+                RoleArn: !Sub 'arn:aws:iam::${AWS::AccountId}:role/${LabRoleName}'
 
 Outputs:
   CloneUrlHttp:

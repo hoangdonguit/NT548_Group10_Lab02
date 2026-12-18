@@ -1,0 +1,280 @@
+/tmp/claude-1000/s/622702223824/scratchpad/tv/lib/python3.12/site-packages/taskcat/iam_policy/policy.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+ _            _             _   
+| |_ __ _ ___| | _____ __ _| |_ 
+| __/ _` / __| |/ / __/ _` | __|
+| || (_| \__ \   < (_| (_| | |_ 
+ \__\__,_|___/_|\_\___\__,_|\__|
+version 0.9.58
+Not in terminal, reprint now using normal build-in print function.
+[INFO   ] : Linting passed for file: /home/xuandong/2_DevOps/Labs/Lab02/cloudformation/main-pipeline.yaml
+[INFO   ] : Linting passed for file: /home/xuandong/2_DevOps/Labs/Lab02/cloudformation/templates/vpc.yaml
+[INFO   ] : Linting passed for file: /home/xuandong/2_DevOps/Labs/Lab02/cloudformation/templates/security-groups.yaml
+[INFO   ] : Linting passed for file: /home/xuandong/2_DevOps/Labs/Lab02/cloudformation/templates/nat-gateway.yaml
+[INFO   ] : Linting passed for file: /home/xuandong/2_DevOps/Labs/Lab02/cloudformation/templates/ec2.yaml
+[INFO   ] : Linting passed for file: /home/xuandong/2_DevOps/Labs/Lab02/cloudformation/templates/route-tables.yaml
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: CREATE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: CREATE_COMPLETE
+[INFO   ] : ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+[INFO   ] : ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+[INFO   ] : ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+[INFO   ] : ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+[INFO   ] : ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+[INFO   ] : ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+[INFO   ] : ┣ region: us-east-1
+[INFO   ] : ┗ status: CREATE_COMPLETE 
+[INFO   ] : Reporting on arn:aws:cloudformation:us-east-1:826996660802:stack/tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39/9ab9a7c0-fae1-11f1-a859-0affe6f3019d
+[INFO   ] : Deleting stack: arn:aws:cloudformation:us-east-1:826996660802:stack/tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39/9ab9a7c0-fae1-11f1-a859-0affe6f3019d
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
+         ┏ stack Ⓜ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-VpcStack-1INGLG4E6NA42
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-SecurityGroupsStack-10241G8AD6YB0
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-NatStack-1TH1U7YXNZIHU
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-Ec2Stack-18RWYRWBSRW6V
+         ┣ stack Ⓝ tCaT-nt548-lab02-default-b1957f87212341f0aca66297dc5e0e39-RouteTablesStack-Y6UP1QDS3Z6N
+         ┣ region: us-east-1
+         ┗ status: DELETE_IN_PROGRESS
