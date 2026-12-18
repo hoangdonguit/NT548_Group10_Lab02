@@ -25,3 +25,5 @@ __pycache__/
 taskcat_outputs/
 .taskcat/
 .~lock.*
+Minh chứng*.docx
+*.docx
