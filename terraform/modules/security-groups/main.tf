@@ -37,6 +37,14 @@ resource "aws_security_group" "public" {
     cidr_blocks = [var.vpc_cidr]
   }
 
+  egress {
+    description = "ICMP (ping) toi Private EC2 trong VPC"
+    from_port   = -1
+    to_port     = -1
+    protocol    = "icmp"
+    cidr_blocks = [var.vpc_cidr]
+  }
+
   tags = merge(var.tags, { Name = "${var.name}-public-ec2-sg" })
 }
 
