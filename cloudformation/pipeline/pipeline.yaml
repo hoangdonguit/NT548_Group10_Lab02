@@ -2,6 +2,11 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: NT548 Lab02 - CodeCommit + CodePipeline (Source, ChangeSet, Approval, Execute) cho ha tang CloudFormation. CodeBuild bi Learner Lab chan nen cfn-lint/Taskcat chay ngoai pipeline.
 
 Parameters:
+  CreatePipeline:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Learner Lab khong cho CodePipeline assume LabRole nen mac dinh false; dat true tren tai khoan AWS thuong
   RepoName:
     Type: String
     Default: nt548-lab02
@@ -23,6 +28,9 @@ Parameters:
     Default: LabRole
     Description: Learner Lab khong cho tao IAM role moi, dung LabRole co san
 
+Conditions:
+  WithPipeline: !Equals [!Ref CreatePipeline, 'true']
+
 Resources:
   CodeRepo:
     Type: AWS::CodeCommit::Repository
@@ -32,6 +40,7 @@ Resources:
 
   ArtifactBucket:
     Type: AWS::S3::Bucket
+    Condition: WithPipeline
     DeletionPolicy: Delete
     Properties:
       BucketName: !Sub 'nt548-lab02-pipeline-${AWS::AccountId}-${AWS::Region}'
@@ -47,6 +56,7 @@ Resources:
 
   Pipeline:
     Type: AWS::CodePipeline::Pipeline
+    Condition: WithPipeline
     Properties:
       Name: nt548-lab02-cfn-pipeline
       RoleArn: !Sub 'arn:aws:iam::${AWS::AccountId}:role/${LabRoleName}'
@@ -98,6 +108,8 @@ Outputs:
   CloneUrlGrc:
     Value: !Sub 'codecommit::${AWS::Region}://${RepoName}'
   PipelineName:
+    Condition: WithPipeline
     Value: !Ref Pipeline
   ArtifactBucketName:
+    Condition: WithPipeline
     Value: !Ref ArtifactBucket

@@ -1,7 +1,7 @@
 FROM jenkins/jenkins:lts-jdk17
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      docker.io python3 python3-venv python3-pip unzip curl gettext-base jq \
+      docker-cli python3 python3-venv python3-pip unzip curl gettext-base jq \
     && rm -rf /var/lib/apt/lists/*
 # kubectl
 RUN curl -fsSL "https://dl.k8s.io/release/$(curl -fsSL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" \

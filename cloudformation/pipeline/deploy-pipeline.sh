@@ -12,10 +12,12 @@ BUCKET="nt548-lab02-pipeline-${ACCOUNT}-${REGION}"
 
 aws cloudformation deploy --template-file cloudformation/pipeline/pipeline.yaml \
   --stack-name "$STACK" --region "$REGION" --capabilities CAPABILITY_IAM \
-  --parameter-overrides AllowedSshCidr="$CIDR" AllowedSshCidr2="$CIDR2"
+  --parameter-overrides AllowedSshCidr="$CIDR" AllowedSshCidr2="$CIDR2" CreatePipeline="${CREATE_PIPELINE:-false}"
 
-echo ">> Upload nested templates len s3://$BUCKET/templates/"
-aws s3 sync cloudformation/templates "s3://$BUCKET/templates" --delete --region "$REGION"
+if [ "${CREATE_PIPELINE:-false}" = true ]; then
+  echo ">> Upload nested templates len s3://$BUCKET/templates/"
+  aws s3 sync cloudformation/templates "s3://$BUCKET/templates" --delete --region "$REGION"
+fi
 
 URL="https://git-codecommit.${REGION}.amazonaws.com/v1/repos/nt548-lab02"
 git remote get-url codecommit >/dev/null 2>&1 || git remote add codecommit "$URL"
@@ -23,5 +25,5 @@ git config credential.helper '!aws codecommit credential-helper $@'
 git config credential.UseHttpPath true
 echo ">> Push len CodeCommit (kich hoat pipeline)"
 git push codecommit HEAD:main
-aws codepipeline get-pipeline-state --name nt548-lab02-cfn-pipeline --region "$REGION" \
+[ "${CREATE_PIPELINE:-false}" = true ] && aws codepipeline get-pipeline-state --name nt548-lab02-cfn-pipeline --region "$REGION" \
   --query 'stageStates[].{stage:stageName,status:latestExecution.status}' --output table
